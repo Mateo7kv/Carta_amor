@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te amo Danita ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3dfd7;
+    font-family: 'Georgia', serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+h1 {
+    margin: 10px;
+}
+
+.subtitulo {
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* SOBRE */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #f7a99c;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.envelope.open {
+    overflow: visible;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #f28b82; /* ahora sí va hacia abajo */
+}
+
+.envelope:after {
+    content: "❤️";
+    position: absolute;
+    top: 80px;
+    left: 135px;
+    font-size: 30px;
+}
+
+/* CARTA */
+.letter {
+    position: absolute;
+    width: 280px;
+    max-height: 300px;
+    background: white;
+    top: 20px;
+    left: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 15px;
+    border-radius: 10px;
+
+    overflow-y: auto; /* scroll si es muy larga */
+
+    transform: translateY(0);
+    transition: transform 0.6s ease;
+    z-index: -1;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+/* Cuando se abre */
+.envelope.open .letter {
+    transform: translateY(-320px);
+    z-index: 2;
+}
+
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff6fa5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff4f91;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Te amo muchismo asi que decidí hacer esto a mi manera ❤️</h1>
+    <div class="subtitulo">Presiona el corazón en el sobre, tengo unas palabras para ti amorcito...</div>
+
+    <div class="envelope" onclick="openLetter(this)">
+        <div class="letter">
+            Buenas noches mi Danita hermosa 💕  
+
+            Desde que llegaste a mi vida todo es más bonito,
+            tú sabes que aveces me paso de terco o no me sacas
+            de una idea pero espero poder compensartelo por
+            este medio, siendo programador no se me ocurrio un
+            detalle mejor que este, eres mi mundo mi niña, no 
+            quiero perder los detalles ni las cosas lindas que
+            tengo contigo, te amo más de lo que puedas imaginar
+            y solo te quiero decir que siempre tuviste la razón,
+            te pido una disculpa por entenderlo hasta ahora pero...
+
+            ¿Te gustaria ser mi San Valentín? ❤️  
+
+            Con todo mi amor Mati.
+        </div>
+    </div>
+
+    <button onclick="closeLetter()">Cerrar</button>
+</div>
+
+<script>
+function openLetter(element) {
+    element.classList.add("open");
+}
+
+function closeLetter() {
+    document.querySelector(".envelope").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
